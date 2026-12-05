@@ -1,0 +1,11 @@
+# An expert challenge: one big puzzle on each page. Needs more than the usual tricks.
+title: Boss Level
+subtitle: Four expert grids. No hints.
+seed: boss-level
+theme: arcade
+paper: a4
+per_page: 1
+cover: true
+counts:
+  hard: 1
+  expert: 4

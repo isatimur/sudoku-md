@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>sudoku-md</title>
+  <rect width="64" height="64" rx="12" fill="#0b1533"/>
+  <rect x="22.5" y="22.5" width="19" height="19" fill="#ffd60a"/>
+  <path d="M22.5 9v46M41.5 9v46M9 22.5h46M9 41.5h46" stroke="#ffffff" stroke-width="3" fill="none"/>
+  <path d="M9 9h46v46H9z" stroke="#ffffff" stroke-width="3.6" fill="none"/>
+</svg>

@@ -1,0 +1,40 @@
+# Hand-entered puzzles from a fictional notebook. Each one is checked for exactly one solution.
+# A grid is one line per row. A blank line starts the next puzzle. Use "." for a blank cell.
+title: From the Notebook
+subtitle: Puzzles copied by hand
+theme: folio
+paper: a4
+per_page: 2
+custom: |
+  ...71..92
+  5....8.3.
+  ......6..
+  ..5..49.6
+  4...8...3
+  7.26..8..
+  ..1......
+  .5.3....9
+  23..61...
+
+  934.8....
+  1.89.5...
+  .52......
+  5..1.374.
+  .........
+  .478.6..2
+  ......56.
+  ...6.43.1
+  ....7.294
+
+  6..5..
+  .43.2.
+  43126.
+  .65413
+  .2.35.
+  ..6..2
+
+  2.1.
+  4.3.
+  .4.1
+  .2.3
+footer: Copied from the green notebook

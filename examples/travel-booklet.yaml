@@ -1,0 +1,15 @@
+# A pocket booklet for a long train ride. A5 pages, a cover, two puzzles a page.
+title: Pocket Puzzles for the Long Train
+subtitle: Thirty-one stops, one booklet
+seed: night-train
+theme: folio
+paper: a5
+per_page: 2
+cover: true
+counts:
+  easy: 2
+  medium: 2
+  hard: 2
+  killer: 1
+  jigsaw: 1
+footer: Printed for the Aldermoor line

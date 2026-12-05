@@ -1,0 +1,22 @@
+# A Hindi page with Devanagari digits in the grids.
+title: सुडोकू पहेलियाँ
+subtitle: शाम की चाय के साथ
+lang: hi
+seed: 7
+theme: zen
+paper: a4
+per_page: 2
+numerals: devanagari
+counts:
+  easy: 2
+  medium: 1
+  hard: 1
+labels:
+  no: क्र.
+  puzzles: पहेलियाँ
+  solutions: हल
+  easy: आसान
+  medium: मध्यम
+  hard: कठिन
+  expert: विशेषज्ञ
+  rule_classic: हर पंक्ति, हर स्तंभ और हर ३×३ खाने में १ से ९ तक के अंक एक बार आएँ।

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Sudoku MD",
+      "description": "Print a book of sudoku and logic puzzles, with solutions, from one small file.",
+      "skills": ["sudoku-md"]
+    }
+  ]
+}

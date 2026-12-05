@@ -1,0 +1,14 @@
+# A one-sheet puzzle page for a fictional café counter. Four puzzles on one page, easy to hard.
+title: Marlow Street Café
+subtitle: The Counter Puzzle Page
+seed: marlow-street
+theme: gazette
+paper: a4
+per_page: 4
+mix: true
+counts:
+  easy: 1
+  medium: 1
+  hard: 1
+  expert: 1
+footer: Solutions are on the back. No peeking until the second cup.

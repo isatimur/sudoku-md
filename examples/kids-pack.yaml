@@ -1,0 +1,12 @@
+# A kids' pack: 4 by 4 grids to start, then 6 by 6. Every digit has its own colour.
+title: Pip and Poppy's Number Garden
+subtitle: Fill every row, column and box
+seed: number-garden
+theme: playground
+paper: a4
+per_page: 4
+cover: true
+counts:
+  kids4: 8
+  kids6: 4
+footer: "Name: ____________________"

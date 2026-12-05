@@ -1,0 +1,12 @@
+# Killer and jigsaw puzzles for a quiet evening. Two to a page.
+title: A Quiet Evening of Variants
+subtitle: Cages, regions and a pencil
+seed: quiet-evening
+theme: zen
+paper: a4
+per_page: 2
+cover: true
+counts:
+  medium: 2
+  killer: 2
+  jigsaw: 2

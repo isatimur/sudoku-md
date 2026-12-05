@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku MD · Print a book of sudoku and logic puzzles, with solutions, from one small file.</title>
+<meta name="description" content="Print a book of sudoku and logic puzzles, with solutions, from one small file. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/sudoku-md/">
+<meta name="theme-color" content="#f2f5fa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sudoku MD">
+<meta property="og:description" content="Print a book of sudoku and logic puzzles, with solutions, from one small file.">
+<meta property="og:url" content="https://isatimur.github.io/sudoku-md/">
+<meta property="og:image" content="https://isatimur.github.io/sudoku-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Sudoku MD: pages of a puzzle book in several themes, next to the title.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="Sudoku MD home">
+      <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="6" fill="#0b1533"/><rect x="12" y="12" width="10" height="10" fill="#ffd60a"/><path d="M12 5v24M22 5v24M5 12h24M5 22h24" stroke="#fff" stroke-width="1.6" fill="none"/></svg>
+      Sudoku MD
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#puzzles">Puzzles</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="https://github.com/isatimur/sudoku-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Agent skill · open source</p>
+        <h1>Print a book of sudoku and logic puzzles, with solutions, from <mark>one small file</mark>.</h1>
+        <p class="lede">Ask your agent for a puzzle book. Sudoku MD makes the puzzles, proves that each one has a single solution, grades the level, and prints the answers at the back.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install it</a>
+          <a class="btn btn-quiet" href="#examples">See the examples</a>
+        </div>
+      </div>
+      <div class="fan">
+        <img src="shots/folio-cover.jpg" width="1112" height="1572" alt="Cover of a puzzle book in the folio theme: gold title on dark green cloth, with a sudoku grid." fetchpriority="high">
+        <img src="shots/gazette.jpg" width="1112" height="1574" alt="A newspaper-style page with two easy sudoku puzzles under a heavy masthead.">
+        <img src="shots/playground.jpg" width="1112" height="1574" alt="A kids' page with four colourful 4 by 4 grids on sticker panels.">
+        <img src="shots/arcade.jpg" width="1112" height="1574" alt="An arcade-style page: one expert sudoku in neon pink lines on a night-blue screen.">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="The promise">
+    <div class="wrap">
+      <p>Every puzzle has exactly one solution. The level comes from the <mark>tricks a solver needs</mark>, not from a guess.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cell" aria-hidden="true">1</span>
+        <div>
+          <h2>How it works</h2>
+          <p>Say what you want. Your agent writes a small file, shows the themes, and renders one HTML file to print.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <article class="card step">
+          <div class="card-body">
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Write a small file</h3>
+            <p>Say how many puzzles of each kind you want. The same seed always gives the same book.</p>
+<pre><span class="k">title:</span> Marlow Street Café
+<span class="k">theme:</span> gazette
+<span class="k">per_page:</span> 4
+<span class="k">mix:</span> true
+<span class="k">counts:</span>
+  easy: 1
+  medium: 1
+  hard: 1
+  expert: 1</pre>
+          </div>
+        </article>
+        <article class="card step">
+          <div class="card-body">
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Pick a look</h3>
+            <p>Your agent shows the same book in several themes side by side. You choose one.</p>
+          </div>
+          <img class="crop" src="shots/preview.jpg" width="1704" height="768" alt="The preview command: the same puzzle page in the gazette, zen and folio themes, side by side." loading="lazy">
+        </article>
+        <article class="card step">
+          <div class="card-body">
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Print it</h3>
+            <p>Open the HTML file and print it, or save a PDF. The solutions are at the back, with the clues in bold.</p>
+          </div>
+          <img class="crop" src="shots/solutions.jpg" width="1112" height="1572" alt="A solutions page: twelve small solved grids, clues in bold and filled-in digits in grey." loading="lazy">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="puzzles">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cell" aria-hidden="true">2</span>
+        <div>
+          <h2>More than one kind of puzzle</h2>
+          <p>Classic 9×9 in four levels, two kids' sizes, killer and jigsaw. All of them are made from the seed, and the engine checks each one for a single solution.</p>
+        </div>
+      </div>
+      <div class="kinds">
+        <article class="card">
+          <img src="shots/grid-expert.jpg" width="921" height="921" alt="An expert sudoku grid with yellow pixel digits and neon pink box lines." loading="lazy">
+          <div class="card-body">
+            <h3>Easy to expert</h3>
+            <p>Easy needs only singles. Medium adds pairs and locked candidates. Hard adds triples, X-Wing and XY-Wing. Expert needs more than that.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="shots/grid-killer.jpg" width="878" height="878" alt="A killer sudoku: dashed cages with small sums in red, and two clues." loading="lazy">
+          <div class="card-body">
+            <h3>Killer</h3>
+            <p>Dashed cages with sums. The engine adds a bonus clue only when a puzzle would have two solutions without it.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="shots/grid-jigsaw.jpg" width="878" height="878" alt="A jigsaw sudoku: irregular regions tinted in pale colours." loading="lazy">
+          <div class="card-body">
+            <h3>Jigsaw</h3>
+            <p>Irregular regions take the place of the 3×3 boxes. Each region is tinted, so it is easy to see.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="shots/grid-kids.jpg" width="930" height="930" alt="A kids' 6 by 6 grid where every digit has its own colour." loading="lazy">
+          <div class="card-body">
+            <h3>Kids: 4×4 and 6×6</h3>
+            <p>Small grids that singles solve. The playground theme gives every digit its own colour.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Your own puzzles</h3>
+            <p>Type a puzzle in by hand. <code>validate</code> proves it has exactly one solution, and names the cell to fix when it does not.</p>
+<pre><span class="c"># 81 characters, "." for a blank</span>
+npx github:isatimur/sudoku-md validate --puzzle "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
+<span class="out">ok: the puzzle has exactly one solution (9 by 9, 30 clues, level easy)</span></pre>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pair">
+            <img src="shots/grid-arabic.jpg" width="952" height="952" alt="A sudoku grid with Arabic-Indic digits." loading="lazy">
+            <img src="shots/grid-devanagari.jpg" width="878" height="878" alt="A sudoku grid with Devanagari digits." loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Other digits, other scripts</h3>
+            <p>Arabic-Indic, Persian, Devanagari or kanji digits. Arabic and Hebrew pages run right to left.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="themes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cell" aria-hidden="true">3</span>
+        <div>
+          <h2>Five themes, five identities</h2>
+          <p>Each theme has its own type, layout and cover. These are the real pages the engine wrote, an A4 cover and a puzzle page for each.</p>
+        </div>
+      </div>
+      <div class="themes">
+        <article class="card theme">
+          <div class="pair">
+            <img src="shots/gazette-cover.jpg" width="1112" height="1572" alt="Gazette cover: a heavy serif masthead between double rules, with a grid below." loading="lazy">
+            <img src="shots/gazette.jpg" width="1112" height="1574" alt="Gazette puzzle page: two easy sudoku grids with numbered captions." loading="lazy">
+          </div>
+          <div class="card-body"><h3>gazette <small>newspaper puzzle page</small></h3><p>Newsprint, double rules, a heavy masthead and black clues. Quick to read.</p></div>
+        </article>
+        <article class="card theme">
+          <div class="pair">
+            <img src="shots/zen-cover.jpg" width="1112" height="1572" alt="Zen cover: a light mincho title, one red seal and a small grid in the corner." loading="lazy">
+            <img src="shots/zen.jpg" width="1112" height="1574" alt="Zen puzzle page: a jigsaw sudoku with hairlines and pale tinted regions." loading="lazy">
+          </div>
+          <div class="card-body"><h3>zen <small>Japanese minimal</small></h3><p>Hairlines, wide margins and one red seal. Quiet and calm to solve.</p></div>
+        </article>
+        <article class="card theme">
+          <div class="pair">
+            <img src="shots/playground-cover.jpg" width="1112" height="1572" alt="Playground cover: a bubbly white title on a yellow page with coloured circles." loading="lazy">
+            <img src="shots/playground.jpg" width="1112" height="1574" alt="Playground puzzle page: four kids' grids with coloured digits on sticker panels." loading="lazy">
+          </div>
+          <div class="card-body"><h3>playground <small>kids' colour book</small></h3><p>Sticker panels and a colour for every digit. Friendly for ages five to nine.</p></div>
+        </article>
+        <article class="card theme">
+          <div class="pair">
+            <img src="shots/folio-cover.jpg" width="1112" height="1572" alt="Folio cover: gold type on bottle-green cloth inside a thin gold frame." loading="lazy">
+            <img src="shots/folio.jpg" width="1112" height="1574" alt="Folio puzzle page: roman numeral captions, serif digits and a brass rule." loading="lazy">
+          </div>
+          <div class="card-body"><h3>folio <small>coffee-table book</small></h3><p>Green cloth, brass type, roman numerals and wide margins. Made to be given.</p></div>
+        </article>
+        <article class="card theme">
+          <div class="pair">
+            <img src="shots/arcade-cover.jpg" width="1112" height="1572" alt="Arcade cover: a pink pixel title with a cyan shadow above a glowing grid." loading="lazy">
+            <img src="shots/arcade.jpg" width="1112" height="1574" alt="Arcade puzzle page: a sudoku in neon pink lines with yellow pixel digits." loading="lazy">
+          </div>
+          <div class="card-body"><h3>arcade <small>retro</small></h3><p>Night-blue screen, scanlines and pixel type. Loud and playful. It prints dark.</p></div>
+        </article>
+        <article class="card theme">
+          <div class="card-body">
+            <h3>Pick one yourself</h3>
+            <p>List the themes, or render a preview of your own book in several at once.</p>
+<pre>npx github:isatimur/sudoku-md themes
+npx github:isatimur/sudoku-md preview book.yaml --themes gazette,zen,folio</pre>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cell" aria-hidden="true">4</span>
+        <div>
+          <h2>Install</h2>
+          <p>Use it as a skill in your agent, or call the command line. The engine has no dependencies and needs Node 20 or newer.</p>
+        </div>
+      </div>
+      <div class="install">
+        <article class="card"><div class="card-body">
+          <h3><span>Claude Code</span>Plugin</h3>
+<pre>/plugin marketplace add isatimur/sudoku-md
+/plugin install sudoku-md@sudoku-md</pre>
+        </div></article>
+        <article class="card"><div class="card-body">
+          <h3><span>Cursor, Codex and more</span>skills.sh</h3>
+<pre>npx skills add isatimur/sudoku-md</pre>
+        </div></article>
+        <article class="card"><div class="card-body">
+          <h3><span>Command line</span>npx</h3>
+<pre>npx github:isatimur/sudoku-md render book.yaml --out book.html</pre>
+        </div></article>
+      </div>
+      <p class="ask">Then ask: <em>"Make me a train booklet: four easy, four medium and two killer puzzles. A5, with a cover."</em></p>
+    </div>
+  </section>
+
+  <section class="sec" id="examples">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cell" aria-hidden="true">5</span>
+        <div>
+          <h2>Examples</h2>
+          <p>Eight invented books. Each link opens the print-ready HTML the engine wrote.</p>
+        </div>
+      </div>
+      <div class="examples">
+        <article class="card ex"><img src="shots/ex-corner-cafe.jpg" width="1112" height="1572" alt="Marlow Street Café: the cover of a one-page counter puzzle sheet." loading="lazy"><div class="card-body"><h3>Marlow Street Café</h3><p>A counter puzzle page: four puzzles, easy to expert, on one A4 sheet.</p><a href="examples/corner-cafe.html">Open the book</a></div></article>
+        <article class="card ex"><img src="shots/ex-travel-booklet.jpg" width="784" height="1112" alt="Pocket Puzzles for the Long Train: a green A5 booklet cover." loading="lazy"><div class="card-body"><h3>Pocket Puzzles for the Long Train</h3><p>An A5 booklet with a cover, plus killer and jigsaw puzzles.</p><a href="examples/travel-booklet.html">Open the book</a></div></article>
+        <article class="card ex"><img src="shots/ex-kids-pack.jpg" width="1112" height="1572" alt="Pip and Poppy's Number Garden: a yellow kids' cover with a 4 by 4 grid." loading="lazy"><div class="card-body"><h3>Pip and Poppy's Number Garden</h3><p>A kids' pack of 4×4 and 6×6 grids with a colour for every digit.</p><a href="examples/kids-pack.html">Open the book</a></div></article>
+        <article class="card ex"><img src="shots/ex-expert-challenge.jpg" width="1112" height="1572" alt="Boss Level: a pixel-type cover for an expert challenge." loading="lazy"><div class="card-body"><h3>Boss Level</h3><p>An expert challenge, one large grid on every page.</p><a href="examples/expert-challenge.html">Open the book</a></div></article>
+        <article class="card ex"><img src="shots/ex-variety-night.jpg" width="1112" height="1572" alt="A Quiet Evening of Variants: a minimal cover with one red seal." loading="lazy"><div class="card-body"><h3>A Quiet Evening of Variants</h3><p>Killer and jigsaw puzzles in the zen theme.</p><a href="examples/variety-night.html">Open the book</a></div></article>
+        <article class="card ex"><img src="shots/ex-arabic-page.jpg" width="1112" height="1572" alt="An Arabic puzzle page, right to left, with Arabic-Indic digits." loading="lazy"><div class="card-body"><h3 lang="ar" dir="rtl">صفحة الألغاز</h3><p>A right-to-left page with Arabic-Indic digits and Arabic labels.</p><a href="examples/arabic-page.html">Open the book</a></div></article>
+        <article class="card ex"><img src="shots/ex-devanagari-page.jpg" width="1112" height="1572" alt="A Hindi puzzle page with Devanagari digits in the grids." loading="lazy"><div class="card-body"><h3 lang="hi">सुडोकू पहेलियाँ</h3><p>A Hindi page with Devanagari digits.</p><a href="examples/devanagari-page.html">Open the book</a></div></article>
+        <article class="card ex"><img src="shots/ex-notebook-puzzles.jpg" width="1112" height="1572" alt="From the Notebook: a folio page with two hand-entered sudoku puzzles." loading="lazy"><div class="card-body"><h3>From the Notebook</h3><p>Puzzles typed in by hand. Each was checked for exactly one solution.</p><a href="examples/notebook-puzzles.html">Open the book</a></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <h2>More agent skills</h2>
+      <ul class="more">
+        <li><a href="https://github.com/isatimur/presentation-md">presentation-md</a> <span>slide decks</span></li>
+        <li><a href="https://github.com/isatimur/menu-md">menu-md</a> <span>menus</span></li>
+        <li><a href="https://github.com/isatimur/invoice-md">invoice-md</a> <span>invoices</span></li>
+        <li><a href="https://github.com/isatimur/certificate-md">certificate-md</a> <span>certificates</span></li>
+      </ul>
+    </div>
+    <p class="legal">Open source under the MIT licence. <a href="https://github.com/isatimur/sudoku-md">Source on GitHub</a>. Every example is invented, and nothing here is a testimonial or a statistic.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# An Arabic page: right to left, with Arabic-Indic digits in the grids and the page numbers.
+title: صفحة الألغاز
+subtitle: مع فنجان قهوة
+lang: ar
+seed: 42
+theme: gazette
+paper: a4
+per_page: 2
+numerals: arabic-indic
+counts:
+  easy: 2
+  medium: 2
+labels:
+  no: رقم
+  puzzles: ألغاز
+  solutions: الحلول
+  easy: سهل
+  medium: متوسط
+  hard: صعب
+  expert: خبير
+  rule_classic: املأ الشبكة بحيث يحتوي كل صف وكل عمود وكل مربع ٣×٣ على الأرقام من ١ إلى ٩ مرة واحدة.

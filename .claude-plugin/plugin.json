@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "sudoku-md",
+  "displayName": "Sudoku MD",
+  "version": "0.1.0",
+  "description": "Print a book of sudoku and logic puzzles, with solutions, from one small file. Four levels, kids' grids, killer and jigsaw, five themes. Install: /plugin marketplace add isatimur/sudoku-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/sudoku-md/",
+  "repository": "https://github.com/isatimur/sudoku-md",
+  "license": "MIT",
+  "keywords": ["sudoku", "puzzle", "printable", "agent-skill", "claude-code", "claude-skill"]
+}

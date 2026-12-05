@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/sudoku-md/main/schema/sudoku-md.schema.json",
+  "title": "Sudoku MD book",
+  "description": "A book of sudoku and logic puzzles: how many of each kind, the look, and the paper. The engine makes the puzzles from the seed and prints the solutions.",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "The title of the book." },
+    "subtitle": { "type": "string", "maxLength": 120, "description": "A short line under the title on the cover." },
+    "footer": { "type": "string", "maxLength": 120, "description": "One line on the cover and on every solutions page, such as a name and date line." },
+    "seed": {
+      "description": "Repeats the same puzzles. Change it for a different book. Default: the title.",
+      "oneOf": [{ "type": "integer" }, { "type": "string", "minLength": 1, "maxLength": 80 }]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How many puzzles of each kind. Default when counts and custom are both missing: 2 easy, 2 medium, 2 hard, 2 expert.",
+      "properties": {
+        "easy": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Classic 9 by 9, solved with singles only." },
+        "medium": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Classic 9 by 9; needs pairs or locked candidates." },
+        "hard": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Classic 9 by 9; needs triples, quads, X-Wing, Swordfish or XY-Wing." },
+        "expert": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Classic 9 by 9; needs more than the hard techniques." },
+        "kids4": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Kids' 4 by 4 grids." },
+        "kids6": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Kids' 6 by 6 grids." },
+        "killer": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Killer sudoku: cages with sums, few or no clues." },
+        "jigsaw": { "type": "integer", "minimum": 0, "maximum": 40, "description": "Jigsaw sudoku: irregular regions instead of 3 by 3 boxes." }
+      }
+    },
+    "custom": {
+      "description": "Hand-entered puzzles of 16, 36 or 81 characters, with a digit for each clue and . for each blank. Either a list of strings, or one block of text with a blank line between puzzles. Each one must have exactly one solution.",
+      "oneOf": [{ "type": "array", "maxItems": 60, "items": { "type": "string" } }, { "type": "string" }]
+    },
+    "mix": { "type": "boolean", "default": false, "description": "Fill every page with puzzles from all kinds, instead of starting a new page for each kind." },
+    "per_page": { "enum": [1, 2, 4, 6], "default": 2, "description": "Puzzles on each page." },
+    "cover": { "type": "boolean", "default": false, "description": "Add a cover page." },
+    "solutions": { "type": "boolean", "default": true, "description": "Add the solutions pages at the back." },
+    "numerals": { "enum": ["latin", "arabic-indic", "persian", "devanagari", "kanji"], "default": "latin", "description": "The digit style on the page. The puzzles stay the same." },
+    "theme": { "enum": ["gazette", "zen", "playground", "folio", "arcade"], "default": "gazette" },
+    "paper": { "enum": ["a4", "a5", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The fixed words on the pages, for a language other than English. Each is up to 160 characters. solutions_page may hold {n}, the page number.",
+      "properties": {
+        "no": { "type": "string", "maxLength": 160 },
+        "puzzles": { "type": "string", "maxLength": 160 },
+        "solutions": { "type": "string", "maxLength": 160 },
+        "solutions_page": { "type": "string", "maxLength": 160 },
+        "mixed": { "type": "string", "maxLength": 160 },
+        "easy": { "type": "string", "maxLength": 160 },
+        "medium": { "type": "string", "maxLength": 160 },
+        "hard": { "type": "string", "maxLength": 160 },
+        "expert": { "type": "string", "maxLength": 160 },
+        "kids4": { "type": "string", "maxLength": 160 },
+        "kids6": { "type": "string", "maxLength": 160 },
+        "killer": { "type": "string", "maxLength": 160 },
+        "jigsaw": { "type": "string", "maxLength": 160 },
+        "custom": { "type": "string", "maxLength": 160 },
+        "rule_classic": { "type": "string", "maxLength": 160 },
+        "rule_kids4": { "type": "string", "maxLength": 160 },
+        "rule_kids6": { "type": "string", "maxLength": 160 },
+        "rule_killer": { "type": "string", "maxLength": 160 },
+        "rule_jigsaw": { "type": "string", "maxLength": 160 }
+      }
+    }
+  }
+}
